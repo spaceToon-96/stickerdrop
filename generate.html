@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Product Code Generator</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0f0f0f;color:#fff;padding:20px;max-width:800px;margin:0 auto}
+  h1{color:#E24B4A}
+  textarea{width:100%;height:100px;background:#1a1a1a;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin:10px 0}
+  select, input{background:#1a1a1a;color:#fff;border:1px solid #333;padding:10px;border-radius:8px;margin:5px 0;width:100%}
+  button{background:#E24B4A;color:#fff;border:none;padding:12px 24px;border-radius:50px;cursor:pointer;font-weight:600;margin:10px 5px}
+  button:hover{background:#ff6666}
+  pre{background:#1a1a1a;padding:15px;border-radius:8px;overflow-x:auto;font-size:12px;line-height:1.6}
+  .output{margin-top:20px}
+</style>
+</head>
+<body>
+
+<h1>🎨 Sticker Product Code Generator</h1>
+<p>Enter your images and I'll generate the code.</p>
+
+<label>Paste image file names (one per line):</label>
+<textarea id="images" placeholder="1.jpg&#10;2.jpg&#10;3.png&#10;..."></textarea>
+
+<label>Category for ALL images:</label>
+<select id="category">
+  <option value="anime">Anime</option>
+  <option value="Adventure time">Adventure Time</option>
+  <option value="Cuphead">Cuphead</option>
+  <option value="dark">Dark</option>
+  <option value="Games">Games</option>
+  <option value="Marvel">Marvel</option>
+  <option value="Old">Retro/Old</option>
+  <option value="Black & White">Black & White</option>
+  <option value="jujutsu-kaisen">Jujutsu Kaisen</option>
+  <option value="tounsi-quotes">Tunisian Quotes</option>
+  <option value="tounsi-funny">Tounsi Humor</option>
+  <option value="tounsi-football">Football TN</option>
+  <option value="rick-morty">Rick & Morty</option>
+  <option value="naruto">Naruto</option>
+  <option value="one-piece">One Piece</option>
+</select>
+
+<label>Price (DT):</label>
+<input type="number" id="price" value="0.700" step="0.001">
+
+<label>Tag (optional):</label>
+<select id="tag">
+  <option value="">None</option>
+  <option value="new">NEW</option>
+  <option value="hot">HOT</option>
+</select>
+
+<button onclick="generateCode()">Generate Code</button>
+<button onclick="copyCode()">📋 Copy Code</button>
+
+<div class="output">
+  <h3>Generated Code:</h3>
+  <pre id="output">// Your code will appear here...</pre>
+</div>
+
+<script>
+function generateCode() {
+  var images = document.getElementById('images').value.trim().split('\n');
+  var cat = document.getElementById('category').value;
+  var price = document.getElementById('price').value;
+  var tag = document.getElementById('tag').value;
+  var code = '';
+  
+  for (var i = 0; i < images.length; i++) {
+    var img = images[i].trim();
+    if (img) {
+      var name = img.replace(/\.(jpg|png|jpeg|gif|webp)$/i, '').replace(/[-_]/g, ' ');
+      var id = i + 1;
+      var tagStr = tag ? ', tag:"' + tag + '"' : '';
+      code += '  { id:' + id + ', name:"' + name + '", img:"stickers/' + img + '", cat:"' + cat + '", price:' + price + tagStr + ' },\n';
+    }
+  }
+  
+  document.getElementById('output').textContent = code || '// Enter image names above';
+}
+
+function copyCode() {
+  var code = document.getElementById('output').textContent;
+  navigator.clipboard.writeText(code);
+  alert('Code copied! Paste it into your PRODUCTS array in script.js');
+}
+</script>
+
+</body>
+</html>

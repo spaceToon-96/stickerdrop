@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>StickerDrop — Stick it. Make it yours.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23E24B4A'/><circle cx='50' cy='50' r='38' fill='none' stroke='white' stroke-width='4'/><text x='50' y='65' text-anchor='middle' font-size='40' font-family='Arial' font-weight='bold' fill='white'>S</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ==================== TOP BAR ==================== -->
+<header class="topbar">
+  <div class="logo" onclick="location.reload()">
+    <span class="logo-dot"></span>StickerDrop
+  </div>
+  <div class="nav-right">
+    <div style="position: relative;">
+      <button class="icon-btn" id="accountBtn" onclick="toggleAccountDropdown()">
+        <i class="ti ti-user"></i>
+      </button>
+      <div class="dropdown-menu" id="accountDropdown"></div>
+    </div>
+    <button class="icon-btn" onclick="openCart()">
+      <i class="ti ti-shopping-bag"></i>
+      <span class="cart-dot" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ==================== CATEGORY BAR ==================== -->
+<div class="category-bar">
+  <button class="cat-scroll-arrow cat-scroll-left" onclick="scrollCategories(-200)">‹</button>
+  <div class="category-scroll" id="categoryScroll"></div>
+  <button class="cat-scroll-arrow cat-scroll-right" onclick="scrollCategories(200)">›</button>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Stick it.<br><span>Make it yours.</span></h1>
+    <p>Premium vinyl stickers for laptops, bottles, skateboards & everything in between.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <a href="custom-order.html" class="btn-outline">Custom Orders</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SHOP ==================== -->
+<main class="shop-body" id="shop">
+  <div class="section-header">
+    <span class="section-label" id="grid-label">All products</span>
+    <span class="section-count" id="productCount">0 products</span>
+  </div>
+  <div class="grid" id="product-grid"></div>
+</main>
+
+<!-- ==================== PRODUCT MODAL ==================== -->
+<div class="modal-overlay" id="productModal" style="display:none;">
+  <div class="product-modal-content">
+    <button class="product-modal-close" onclick="closeProductModal()">×</button>
+    <div class="product-modal-grid">
+      <div class="product-modal-image">
+        <img id="productModalImg" src="" alt="">
+      </div>
+      <div class="product-modal-info">
+        <h2 id="productModalName"></h2>
+        <p id="productModalCat" class="product-modal-cat"></p>
+        <p class="product-modal-desc">High-quality waterproof vinyl sticker.</p>
+        <div>
+          <div class="size-options" id="sizeOptions">
+            <button class="size-option active" data-size="small" data-price-multiplier="1">Small<br><span>5×5 cm</span></button>
+            <button class="size-option" data-size="medium" data-price-multiplier="1.571">Medium<br><span>8×8 cm</span></button>
+            <button class="size-option" data-size="large" data-price-multiplier="4.286">Large<br><span>12×12 cm</span></button>
+            <button class="size-option" data-size="xlarge" data-price-multiplier="6.429">X-Large<br><span>15×15 cm</span></button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Quantity</span>
+          <div class="qty-control">
+            <button class="qty-control-btn" onclick="changeModalQty(-1)">−</button>
+            <span class="qty-control-num" id="modalQty">1</span>
+            <button class="qty-control-btn" onclick="changeModalQty(1)">+</button>
+          </div>
+        </div>
+        <div class="product-modal-price" id="productModalPrice"></div>
+        <button class="product-modal-add" onclick="addToCartFromModal()">
+          <i class="ti ti-shopping-cart"></i> Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CART ==================== -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p class="cart-empty">Your cart is empty</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total">0.000 DT</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- ==================== TOAST ==================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <p>© 2026 StickerDrop · All stickers printed with love</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
